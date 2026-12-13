@@ -24,7 +24,7 @@ export function Home() {
       {!user.seenSignOffNotice && <SignOffModal onClose={() => update({ seenSignOffNotice: true })} />}
 
       <div className="stack-sm">
-        <h1 className="h1" style={{ maxWidth: 720 }}>Hello, {user.username}. This space is just for you, and how you feel.</h1>
+        <h1 className="h1" style={{ maxWidth: 720 }}>Hello, {user.username}. This is a quiet space for you and your feelings.</h1>
         <div><ReviewedBadge /></div>
       </div>
 
