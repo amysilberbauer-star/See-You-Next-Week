@@ -6,7 +6,7 @@ import type { Key } from './en';
 export const xh: Partial<Record<Key, string>> = {
   'nav.home': 'Ekhaya',
   'nav.sessions': 'Iiseshoni zam',
-  'nav.feelings': 'Iimvakalelo zam',
+  'nav.feelings': 'Ukulandela iimvakalelo',
   'nav.support': 'Inkxaso eyongezelelweyo',
   'nav.supportShort': 'Inkxaso',
   'nav.settings': 'Iisetingi',

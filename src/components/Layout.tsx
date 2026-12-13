@@ -22,9 +22,9 @@ export function Layout() {
           {user && (
             <nav className="topnav" aria-label={t('nav.main')}>
               <NavLink to="/" end>{t('nav.home')}</NavLink>
+              <NavLink to="/support">{t('nav.support')}</NavLink>
               <NavLink to="/my-sessions">{t('nav.sessions')}</NavLink>
               <NavLink to="/feelings">{t('nav.feelings')}</NavLink>
-              <NavLink to="/support">{t('nav.support')}</NavLink>
             </nav>
           )}
           <div className="topbar-actions">
@@ -59,9 +59,9 @@ export function Layout() {
       {user && (
         <nav className="bottomnav" aria-label={t('nav.main')}>
           <NavLink to="/" end><HomeIcon />{t('nav.home')}</NavLink>
+          <NavLink to="/support"><CompassIcon />{t('nav.supportShort')}</NavLink>
           <NavLink to="/my-sessions"><SheetIcon />{t('nav.sessions')}</NavLink>
           <NavLink to="/feelings"><HeartIcon />{t('nav.feelings')}</NavLink>
-          <NavLink to="/support"><CompassIcon />{t('nav.supportShort')}</NavLink>
           <NavLink to="/settings"><GearIcon />{t('nav.settings')}</NavLink>
         </nav>
       )}

@@ -90,7 +90,7 @@ export function Privacy() {
       <p>Real names, school names, addresses, location, photos, voice recordings or messages. Children cannot type messages to us or to anyone else in the app. Answers to reflection questions are done on paper or in their heads, not in the app.</p>
 
       <h2 className="h2">The feelings tracker</h2>
-      <p>Your child can tap how they feel each day under "My feelings". These choices are saved only in the browser on your child's own device. They are never sent to us, so we cannot see them and do not store them. They are kept for up to 60 days, and your child can clear them at any time on that page. They are also cleared from the device when the account is deleted. If your child shares a device, anyone using the same browser and account on that device could see them.</p>
+      <p>Your child can tap how they feel each day under "Feelings tracker". These choices are saved only in the browser on your child's own device. They are never sent to us, so we cannot see them and do not store them. They are kept for up to 60 days, and your child can clear them at any time on that page. They are also cleared from the device when the account is deleted. If your child shares a device, anyone using the same browser and account on that device could see them.</p>
 
       <h2 className="h2">Children's information and your consent</h2>
       <p>Under POPIA, a child's personal information may only be processed with the consent of a parent or guardian. Children under 18 must confirm that their parent or guardian knows they use {SITE.name}. When you subscribe, you confirm that you are the child's parent or guardian and consent to their use of the app.</p>

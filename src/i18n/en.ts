@@ -6,7 +6,7 @@ export const en = {
   // Navigation and header
   'nav.home': 'Home',
   'nav.sessions': 'My sessions',
-  'nav.feelings': 'My feelings',
+  'nav.feelings': 'Feelings tracker',
   'nav.support': 'More focused support',
   'nav.supportShort': 'Support',
   'nav.settings': 'Settings',
