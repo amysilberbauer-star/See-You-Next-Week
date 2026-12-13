@@ -17,7 +17,7 @@ function suggestUsername() {
 export function Welcome() {
   return (
     <div className="narrow stack" style={{ gap: 24, paddingTop: 12 }}>
-      <h1 className="h1">A safe place to talk about feelings.</h1>
+      <h1 className="h1">A space just for you, and how you feel.</h1>
       <p className="lead">
         Short videos from a counsellor, with an activity to do after each one. Two courses are free for everyone, always.
       </p>
