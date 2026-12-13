@@ -1,11 +1,14 @@
-/** Calendar tile with a heart: a session to come back to each week. */
-export function LogoMark({ size = 34 }: { size?: number }) {
+/** Two chairs facing each other with a heart between them: a counselling room. */
+export function LogoMark({ height = 28 }: { height?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="2" y="5" width="36" height="33" rx="9" fill="#24483F" />
-      <rect x="11" y="1.5" width="4" height="9" rx="2" fill="#24483F" stroke="#F5F3EE" strokeWidth="1.5" />
-      <rect x="25" y="1.5" width="4" height="9" rx="2" fill="#24483F" stroke="#F5F3EE" strokeWidth="1.5" />
-      <path d="M20 31.5s-8.2-4.9-8.2-10.6a4.6 4.6 0 0 1 8.2-2.9 4.6 4.6 0 0 1 8.2 2.9c0 5.7-8.2 10.6-8.2 10.6z" fill="#FFFFFF" />
+    <svg height={height} width={(height * 32) / 24} viewBox="0 0 32 24" aria-hidden="true" style={{ flex: 'none' }}>
+      <rect x="2" y="7" width="3.2" height="11" rx="1.6" fill="currentColor" />
+      <rect x="2" y="13.5" width="10" height="3.4" rx="1.7" fill="currentColor" />
+      <path d="M3.6 17v5M10.4 17v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="26.8" y="7" width="3.2" height="11" rx="1.6" fill="currentColor" />
+      <rect x="20" y="13.5" width="10" height="3.4" rx="1.7" fill="currentColor" />
+      <path d="M28.4 17v5M21.6 17v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M16 11.5s-2.8-1.7-2.8-3.6a1.5 1.5 0 0 1 2.8-1 1.5 1.5 0 0 1 2.8 1c0 1.9-2.8 3.6-2.8 3.6z" fill="#C46A45" />
     </svg>
   );
 }
@@ -14,9 +17,7 @@ export function Logo() {
   return (
     <span className="logo">
       <LogoMark />
-      <span className="logo-words">
-        <span className="logo-soft">see you</span> <span className="logo-strong">next week</span>
-      </span>
+      <span className="logo-words"><i>see you</i> next week</span>
     </span>
   );
 }
