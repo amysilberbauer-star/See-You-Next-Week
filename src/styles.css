@@ -39,6 +39,12 @@ img { max-width: 100%; }
 @media (min-width: 860px) { .topbar-inner { gap: 8px 24px; } }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
 .brand:hover { color: var(--ink); }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-words { font-size: 20px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.logo-soft { font-weight: 600; color: var(--ink-2); }
+.logo-strong { font-weight: 800; color: var(--green); }
+@media (max-width: 859px) { .logo { gap: 8px; } .logo-words { font-size: 17px; } .logo svg { width: 30px; height: 30px; } }
+@media (max-width: 370px) { .logo-words { font-size: 15px; } }
 .topnav { display: none; gap: 4px; flex: 1; }
 .topnav a, .bottomnav a { text-decoration: none; }
 .topnav a { min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
@@ -48,7 +54,6 @@ img { max-width: 100%; }
 @media (min-width: 860px) { .desktop-only { display: inline-flex !important; } }
 .btn.help-btn { min-height: 40px; padding: 0 12px; font-size: 13px; }
 @media (min-width: 860px) { .btn.help-btn { min-height: 44px; padding: 0 14px; font-size: 14px; } }
-@media (max-width: 380px) { .brand { font-size: 17px; } }
 .chip { min-height: 36px; padding: 0 12px; border-radius: 18px; background: var(--green-tint); color: var(--green); display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; text-decoration: none; }
 .icon-link { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); border-radius: 12px; }
 
@@ -135,6 +140,21 @@ img { max-width: 100%; }
 .numbered { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .numbered:last-child { border-bottom: 0; }
 .numbered b { color: var(--clay); font-size: 14px; }
+
+/* Home: course cards with a row of small video thumbnails */
+.course-card { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.course-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
+.thumbs { list-style: none; margin: 0 -20px -4px; padding: 0 20px 4px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
+.thumbs li { scroll-snap-align: start; min-width: 0; }
+.thumb { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); }
+.thumb:hover { color: var(--ink); }
+.thumb-img { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; background: #2E3A36; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.thumb:hover .thumb-img { background: #24483F; }
+.thumb-play { width: 36px; height: 36px; border-radius: 18px; background: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.thumb-done { position: absolute; top: 8px; left: 8px; background: var(--green-tint); color: var(--green); font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; }
+.thumb-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.home-extra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 860px) { .home-extra { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Help bubble (bottom left, every page) */
 .help-bubble { position: fixed; left: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 30; max-width: min(340px, calc(100vw - 24px)); }

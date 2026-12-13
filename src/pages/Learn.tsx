@@ -18,10 +18,6 @@ export function Home() {
   const done = user.completedLessons;
   const group = ageGroupFor(user.age);
 
-  // "Continue" = the first course that is started but not finished, else the first course.
-  const current = FREE_COURSES.find((c) => { const p = progress(c, done); return p.count > 0 && p.count < c.lessons.length; }) ?? FREE_COURSES[0];
-  const cur = progress(current, done);
-
   return (
     <div className="stack" style={{ gap: 28 }}>
       {!user.seenSignOffNotice && <SignOffModal onClose={() => update({ seenSignOffNotice: true })} />}
@@ -37,50 +33,70 @@ export function Home() {
         </div>
       )}
 
-      <div className="split">
-        <Link to={`/lesson/${cur.next.id}`} className="card wide" style={{ overflow: 'hidden', textDecoration: 'none', color: 'var(--ink)' }}>
-          <div className="video" style={{ borderRadius: 0 }}>
-            <span className="play"><PlayIcon /></span>
-          </div>
-          <div className="pad stack-sm">
-            <span className="eyebrow">{cur.count > 0 ? 'Continue' : 'Start here'} · {current.title} · video {current.lessons.indexOf(cur.next) + 1} of {current.lessons.length}</span>
-            <span style={{ fontSize: 22, fontWeight: 700 }}>{cur.next.title}</span>
-            <div className="progress" style={{ maxWidth: 420 }}><span style={{ width: `${cur.pct}%` }} /></div>
-          </div>
-        </Link>
-
-        <div className="side stack">
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <h2 className="h2">Free courses</h2>
-            <span className="small">Always free</span>
-          </div>
-          <div className="list">
-            {FREE_COURSES.map((c) => {
-              const p = progress(c, done);
-              return (
-                <Link key={c.id} to={`/course/${c.id}`} className="list-item">
-                  <span className="grow">
-                    <span className="title">{c.title}</span>
-                    <span className="sub">{c.lessons.length} videos · {p.count === 0 ? 'not started' : `${p.count} done`}</span>
-                  </span>
-                  <ChevronIcon />
-                </Link>
-              );
-            })}
-          </div>
-          <Link to="/support" className="green-panel">
-            <span className="stack-sm" style={{ gap: 4 }}>
-              <strong style={{ fontSize: 16 }}>Focused support</strong>
-              <span className="sub">Sadness, worry, grief, bullying and more. R25 a month.</span>
-            </span>
-            <ChevronIcon />
-          </Link>
-          <p className="tint" style={{ fontSize: 13 }}>
-            Need to talk to someone now? Call Childline free on <a href={`tel:${CHILDLINE.tel}`}><strong>{CHILDLINE.number}</strong></a>, any time.
-          </p>
+      <section className="stack" aria-labelledby="free-title">
+        <div className="row" style={{ justifyContent: 'space-between' }}>
+          <h2 id="free-title" className="h2" style={{ fontSize: 22 }}>Free courses</h2>
+          <span className="small">Always free</span>
         </div>
+        {FREE_COURSES.map((c) => <CourseCard key={c.id} course={c} done={done} />)}
+      </section>
+
+      <div className="home-extra">
+        <Link to="/support" className="green-panel">
+          <span className="stack-sm" style={{ gap: 4 }}>
+            <strong style={{ fontSize: 16 }}>Focused support</strong>
+            <span className="sub">Sadness, worry, grief, bullying and more. R25 a month.</span>
+          </span>
+          <ChevronIcon />
+        </Link>
+        <p className="tint" style={{ fontSize: 14, display: 'flex', alignItems: 'center' }}>
+          <span>Need to talk to someone now? Call Childline free on <a href={`tel:${CHILDLINE.tel}`}><strong>{CHILDLINE.number}</strong></a>, any time.</span>
+        </p>
       </div>
     </div>
+  );
+}
+
+function CourseCard({ course, done }: { course: Course; done: string[] }) {
+  const p = progress(course, done);
+  const finished = p.count === course.lessons.length;
+
+  return (
+    <article className="card course-card" aria-labelledby={`course-${course.id}`}>
+      <div className="course-head">
+        <div className="stack-sm" style={{ gap: 6, flex: '999 1 320px', minWidth: 0 }}>
+          <h3 id={`course-${course.id}`} style={{ fontSize: 20, fontWeight: 700 }}>
+            <Link to={`/course/${course.id}`} style={{ color: 'var(--ink)', textDecoration: 'none' }}>{course.title}</Link>
+          </h3>
+          <p className="lead">{course.description}</p>
+          <div className="row" style={{ gap: 12 }}>
+            <div className="progress" style={{ width: 160 }}><span style={{ width: `${p.pct}%` }} /></div>
+            <span className="small">{p.count} of {course.lessons.length} done</span>
+          </div>
+        </div>
+        <Link to={`/lesson/${p.next.id}`} className="btn btn-primary" style={{ flex: '0 0 auto' }}>
+          {finished ? 'Watch again' : p.count > 0 ? 'Continue' : 'Start'}
+        </Link>
+      </div>
+
+      <ol className="thumbs" aria-label={`${course.title} videos`}>
+        {course.lessons.map((l, i) => {
+          const isDone = done.includes(l.id);
+          return (
+            <li key={l.id}>
+              <Link to={`/lesson/${l.id}`} className="thumb">
+                <span className="thumb-img">
+                  <span className="thumb-play"><PlayIcon size={16} /></span>
+                  {isDone && <span className="thumb-done">Done</span>}
+                </span>
+                <span className="thumb-title">{i + 1}. {l.title}</span>
+                <span className="small">{l.minutes} min</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </article>
   );
 }
 

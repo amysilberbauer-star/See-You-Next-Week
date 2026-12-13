@@ -3,7 +3,8 @@ import { SITE } from '../data/site';
 import { ageGroupFor, AGE_GROUP_LABEL } from '../lib/types';
 import { useUser } from '../state/user';
 import { HelpBubble } from './HelpBubble';
-import { CompassIcon, GearIcon, HeartIcon, HomeIcon, PhoneIcon, SheetIcon } from './Icons';
+import { CompassIcon, GearIcon, HomeIcon, PhoneIcon, SheetIcon } from './Icons';
+import { Logo } from './Logo';
 
 export function Layout() {
   const { user } = useUser();
@@ -14,8 +15,7 @@ export function Layout() {
       <header className="topbar">
         <div className="topbar-inner">
           <Link to={user ? '/' : '/welcome'} className="brand">
-            <span style={{ color: 'var(--green)', display: 'flex' }}><HeartIcon /></span>
-            {SITE.name}
+            <Logo />
           </Link>
           {user && (
             <nav className="topnav" aria-label="Main">
