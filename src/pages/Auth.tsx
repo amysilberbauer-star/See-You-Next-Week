@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ReviewedBadge } from '../components/Notices';
-import { SITE } from '../data/site';
+import { LanguagePicker, useT } from '../i18n';
 import { backend } from '../lib/backend';
 import { useUser } from '../state/user';
 
@@ -15,27 +15,31 @@ function suggestUsername() {
 }
 
 export function Welcome() {
+  const { t } = useT();
   return (
     <div className="narrow stack" style={{ gap: 24, paddingTop: 12 }}>
-      <h1 className="h1">A quiet space for you and your feelings.</h1>
-      <p className="lead">
-        Short videos from a counsellor, with an activity to do after each one. Two courses are free for everyone, always.
-      </p>
+      <h1 className="h1">{t('welcome.title')}</h1>
+      <p className="lead">{t('welcome.lead')}</p>
       <ReviewedBadge />
       <div className="stack-sm">
-        <Link to="/sign-up" className="btn btn-primary btn-block">Make an account</Link>
-        <Link to="/log-in" className="btn btn-block">I already have an account</Link>
+        <Link to="/sign-up" className="btn btn-primary btn-block">{t('welcome.signUp')}</Link>
+        <Link to="/log-in" className="btn btn-block">{t('welcome.logIn')}</Link>
       </div>
       <p className="small">
-        You only need a username and your age. We never ask for your real name, school or address.{' '}
-        <Link to="/privacy">Privacy policy for parents</Link>
+        {t('welcome.privacyNote')}{' '}
+        <Link to="/privacy">{t('footer.privacy')}</Link>
       </p>
+      <div className="stack-sm">
+        <span id="welcome-lang" className="eyebrow">{t('welcome.language')}</span>
+        <LanguagePicker labelId="welcome-lang" />
+      </div>
     </div>
   );
 }
 
 export function SignUp() {
   const { signUp } = useUser();
+  const { t } = useT();
   const navigate = useNavigate();
   const [step, setStep] = useState<1 | 2>(1);
   const [age, setAge] = useState<number | null>(null);
@@ -49,8 +53,8 @@ export function SignUp() {
 
   function next(e: FormEvent) {
     e.preventDefault();
-    if (age === null) return setError('Please choose your age.');
-    if (minor && !guardianAware) return setError('Please tick the box to say your parent or guardian knows you are using this app.');
+    if (age === null) return setError('err.age');
+    if (minor && !guardianAware) return setError('err.guardian');
     setError(null);
     setStep(2);
   }
@@ -66,12 +70,12 @@ export function SignUp() {
 
   return (
     <div className="narrow stack" style={{ gap: 22 }}>
-      <p className="eyebrow">Step {step} of 2</p>
+      <p className="eyebrow">{t('signup.step', { n: step })}</p>
       {step === 1 ? (
         <form className="stack" style={{ gap: 22 }} onSubmit={next} noValidate>
-          <h1 className="h1">How old are you?</h1>
+          <h1 className="h1">{t('signup.age')}</h1>
           <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-            <legend className="sr-only">Your age</legend>
+            <legend className="sr-only">{t('signup.ageLegend')}</legend>
             <div className="choices">
               {AGES.map((a) => (
                 <button key={a} type="button" className="choice" aria-pressed={age === a} onClick={() => { setAge(a); setError(null); }}>
@@ -84,35 +88,35 @@ export function SignUp() {
           {minor && (
             <label className="check">
               <input type="checkbox" checked={guardianAware} onChange={(e) => { setGuardianAware(e.target.checked); setError(null); }} />
-              <span><strong>My parent or guardian knows I am using {SITE.name}.</strong><br /><span className="small">If they don't know yet, show them this page first.</span></span>
+              <span><strong>{t('signup.guardian')}</strong><br /><span className="small">{t('signup.guardianHint')}</span></span>
             </label>
           )}
 
-          {error && <p className="error" role="alert">{error}</p>}
-          <button type="submit" className="btn btn-primary btn-block">Next</button>
-          <p className="small">Already have an account? <Link to="/log-in">Log in</Link></p>
+          {error && <p className="error" role="alert">{t(error)}</p>}
+          <button type="submit" className="btn btn-primary btn-block">{t('signup.next')}</button>
+          <p className="small">{t('signup.haveAccount')} <Link to="/log-in">{t('signup.logIn')}</Link></p>
         </form>
       ) : (
         <form className="stack" style={{ gap: 18 }} onSubmit={submit} noValidate>
-          <h1 className="h1">Choose a username</h1>
-          <div className="tint">Don't use your real name. Make up a name that only you will know is you.</div>
+          <h1 className="h1">{t('signup.chooseName')}</h1>
+          <div className="tint">{t('signup.nameTip')}</div>
           <div className="field">
-            <label htmlFor="username">Username</label>
+            <label htmlFor="username">{t('signup.username')}</label>
             <div className="row" style={{ flexWrap: 'nowrap' }}>
               <input id="username" className="input" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="off" spellCheck={false} maxLength={20} aria-describedby="username-hint" />
-              <button type="button" className="btn" style={{ flexShrink: 0 }} onClick={() => setUsername(suggestUsername())}>Suggest one</button>
+              <button type="button" className="btn" style={{ flexShrink: 0 }} onClick={() => setUsername(suggestUsername())}>{t('signup.suggest')}</button>
             </div>
-            <span id="username-hint" className="hint">3 to 20 letters or numbers.</span>
+            <span id="username-hint" className="hint">{t('signup.usernameHint')}</span>
           </div>
           <div className="field">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">{t('signup.password')}</label>
             <input id="password" className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" aria-describedby="password-hint" />
-            <span id="password-hint" className="hint">At least 8 characters. Write it down somewhere safe: we can't reset it without an email.</span>
+            <span id="password-hint" className="hint">{t('signup.passwordHint')}</span>
           </div>
-          {error && <p className="error" role="alert">{error}</p>}
-          <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Making your account…' : 'Make my account'}</button>
-          <button type="button" className="link-btn" onClick={() => { setStep(1); setError(null); }}>Back</button>
-          {backend.kind === 'local' && <p className="small">Test mode: this account is saved in this browser only.</p>}
+          {error && <p className="error" role="alert">{t(error)}</p>}
+          <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? t('signup.busy') : t('signup.submit')}</button>
+          <button type="button" className="link-btn" onClick={() => { setStep(1); setError(null); }}>{t('signup.back')}</button>
+          {backend.kind === 'local' && <p className="small">{t('testMode.account')}</p>}
         </form>
       )}
     </div>
@@ -121,6 +125,7 @@ export function SignUp() {
 
 export function LogIn() {
   const { logIn } = useUser();
+  const { t } = useT();
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -138,18 +143,18 @@ export function LogIn() {
 
   return (
     <form className="narrow stack" style={{ gap: 18 }} onSubmit={submit} noValidate>
-      <h1 className="h1">Welcome back</h1>
+      <h1 className="h1">{t('login.title')}</h1>
       <div className="field">
-        <label htmlFor="li-username">Username</label>
+        <label htmlFor="li-username">{t('signup.username')}</label>
         <input id="li-username" className="input" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="off" spellCheck={false} />
       </div>
       <div className="field">
-        <label htmlFor="li-password">Password</label>
+        <label htmlFor="li-password">{t('signup.password')}</label>
         <input id="li-password" className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
-      <p className="small">New here? <Link to="/sign-up">Make an account</Link></p>
+      {error && <p className="error" role="alert">{t(error)}</p>}
+      <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? t('login.busy') : t('login.submit')}</button>
+      <p className="small">{t('login.new')} <Link to="/sign-up">{t('login.make')}</Link></p>
     </form>
   );
 }

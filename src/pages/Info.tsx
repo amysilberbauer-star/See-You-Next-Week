@@ -1,15 +1,18 @@
 import { Link } from 'react-router-dom';
 import { PhoneIcon, ShieldIcon } from '../components/Icons';
-import { EMERGENCY, HELPLINES, NOT_EMERGENCY_TEXT, type Helpline } from '../data/helplines';
+import { psychologistName } from '../components/Notices';
+import { EMERGENCY, HELPLINES, type Helpline } from '../data/helplines';
 import { SITE } from '../data/site';
+import { useT } from '../i18n';
 
 function LineCard({ h }: { h: Helpline }) {
+  const { t } = useT();
   return (
     <a href={`tel:${h.tel}`} className="list-item">
       <span style={{ color: 'var(--green)', display: 'flex' }}><PhoneIcon size={22} /></span>
       <span className="grow">
-        <span className="title">{h.name}</span>
-        <span className="sub">{h.what} · {h.hours}{h.free ? ' · free' : ''}</span>
+        <span className="title">{t(`line.${h.id}.name`)}</span>
+        <span className="sub">{t(`line.${h.id}.what`)} · {t('line.hours24')}{h.free ? ` · ${t('line.free')}` : ''}</span>
       </span>
       <strong style={{ fontSize: 17, whiteSpace: 'nowrap' }}>{h.number}</strong>
     </a>
@@ -17,42 +20,41 @@ function LineCard({ h }: { h: Helpline }) {
 }
 
 export function Help() {
+  const { t } = useT();
   return (
     <div className="narrow stack" style={{ gap: 22 }}>
-      <h1 className="h1">Get help now</h1>
-      <div className="alert"><strong>{NOT_EMERGENCY_TEXT}</strong></div>
+      <h1 className="h1">{t('help.title')}</h1>
+      <div className="alert"><strong>{t('notEmergency')}</strong></div>
 
       <section className="stack-sm" aria-labelledby="danger">
-        <h2 id="danger" className="eyebrow">If you are in danger right now</h2>
+        <h2 id="danger" className="eyebrow">{t('help.danger')}</h2>
         <div className="list">{EMERGENCY.map((h) => <LineCard key={h.id} h={h} />)}</div>
       </section>
 
       <section className="stack-sm" aria-labelledby="talk">
-        <h2 id="talk" className="eyebrow">To talk to someone</h2>
+        <h2 id="talk" className="eyebrow">{t('help.talk')}</h2>
         <div className="list">{HELPLINES.map((h) => <LineCard key={h.id} h={h} />)}</div>
       </section>
 
       <section className="card pad stack-sm">
-        <h2 className="h2">If someone is hurting you</h2>
-        <p>It is never your fault. Tell a grown-up you trust: a parent, teacher, aunt, uncle, gogo or neighbour. If the first person doesn't listen, tell another one. You can also call Childline on 116 for free, any time.</p>
+        <h2 className="h2">{t('help.hurtTitle')}</h2>
+        <p>{t('help.hurtBody')}</p>
       </section>
     </div>
   );
 }
 
 export function OurContent() {
-  const c = SITE.clinicalLead;
+  const { t } = useT();
   return (
     <div className="narrow stack" style={{ gap: 20 }}>
       <span style={{ color: 'var(--green)' }}><ShieldIcon size={36} /></span>
-      <h1 className="h1">Every video is checked and approved by a registered psychologist</h1>
-      <p className="lead">
-        Before anything goes on {SITE.name}, {c.name}, a {c.title.toLowerCase()} ({c.council} registration {c.registration}), checks every video, activity and reflection sheet to make sure it is safe, accurate and right for your age.
-      </p>
+      <h1 className="h1">{t('approved')}</h1>
+      <p className="lead">{t('content.lead', { person: psychologistName() })}</p>
       <div className="card pad stack-sm">
-        <h2 className="h2">What this app is, and isn't</h2>
-        <p>{SITE.name} gives wellbeing support: short lessons about feelings, with activities to do afterwards. It is not therapy, does not diagnose anything and does not replace a counsellor, psychologist or doctor.</p>
-        <p>{NOT_EMERGENCY_TEXT} <Link to="/help">See all helplines</Link>.</p>
+        <h2 className="h2">{t('content.whatTitle')}</h2>
+        <p>{t('content.what')}</p>
+        <p>{t('notEmergency')} <Link to="/help">{t('content.seeAll')}</Link>.</p>
       </div>
     </div>
   );
@@ -60,8 +62,10 @@ export function OurContent() {
 
 export function Privacy() {
   const io = SITE.informationOfficer;
+  const { t, lang } = useT();
   return (
     <article className="narrow stack" style={{ gap: 18 }}>
+      {lang !== 'en' && <div className="tint no-print">{t('privacy.englishOnly')}</div>}
       <div className="alert no-print"><strong>Draft for legal review.</strong> Items in [brackets] must be filled in, and the whole policy checked by a South African attorney, before launch.</div>
       <span className="eyebrow">Last updated {SITE.privacyPolicyUpdated}</span>
       <h1 className="h1">Privacy policy for parents and guardians</h1>
@@ -85,6 +89,9 @@ export function Privacy() {
       <h2 className="h2">What we never collect</h2>
       <p>Real names, school names, addresses, location, photos, voice recordings or messages. Children cannot type messages to us or to anyone else in the app. Answers to reflection questions are done on paper or in their heads, not in the app.</p>
 
+      <h2 className="h2">The feelings tracker</h2>
+      <p>Your child can tap how they feel each day under "My feelings". These choices are saved only in the browser on your child's own device. They are never sent to us, so we cannot see them and do not store them. They are kept for up to 60 days, and your child can clear them at any time on that page. They are also cleared from the device when the account is deleted. If your child shares a device, anyone using the same browser and account on that device could see them.</p>
+
       <h2 className="h2">Children's information and your consent</h2>
       <p>Under POPIA, a child's personal information may only be processed with the consent of a parent or guardian. Children under 18 must confirm that their parent or guardian knows they use {SITE.name}. When you subscribe, you confirm that you are the child's parent or guardian and consent to their use of the app.</p>
 
@@ -104,10 +111,11 @@ export function Privacy() {
 }
 
 export function NotFound() {
+  const { t } = useT();
   return (
     <div className="narrow stack">
-      <h1 className="h1">We couldn't find that page</h1>
-      <Link to="/" className="btn btn-primary">Go home</Link>
+      <h1 className="h1">{t('notFound.title')}</h1>
+      <Link to="/" className="btn btn-primary">{t('notFound.home')}</Link>
     </div>
   );
 }

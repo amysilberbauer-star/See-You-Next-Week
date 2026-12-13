@@ -1,30 +1,39 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { CHILDLINE, NOT_EMERGENCY_TEXT, SADAG } from '../data/helplines';
+import { CHILDLINE, SADAG } from '../data/helplines';
 import { SITE } from '../data/site';
+import { useT } from '../i18n';
 import { ShieldIcon } from './Icons';
+
+/** "Name (HPCSA PS 0000000)", used wherever the psychologist is named. */
+export function psychologistName(): string {
+  const c = SITE.clinicalLead;
+  return `${c.name} (${c.council} ${c.registration})`;
+}
 
 /** Small, always-visible line saying who signed off the videos. */
 export function ReviewedBadge() {
+  const { t } = useT();
   return (
     <Link to="/our-content" className="badge">
-      <ShieldIcon /> Every video is checked and approved by a registered psychologist
+      <ShieldIcon /> {t('approved')}
     </Link>
   );
 }
 
-/** Shown on Focused support pages: helplines and "not an emergency service". */
+/** Shown on More focused support pages: helplines and "not an emergency service". */
 export function SafetyNotice({ sensitive = false }: { sensitive?: boolean }) {
+  const { t } = useT();
   return (
     <div className="alert" role="note">
-      <strong>{NOT_EMERGENCY_TEXT}</strong>
+      <strong>{t('notEmergency')}</strong>
       <br />
-      Childline (children and teens): <a href={`tel:${CHILDLINE.tel}`}><strong>{CHILDLINE.number}</strong></a> · SADAG crisis line:{' '}
-      <a href={`tel:${SADAG.tel}`}><strong>{SADAG.number}</strong></a>, free, 24 hours.
+      {t('safety.childline')} <a href={`tel:${CHILDLINE.tel}`}><strong>{CHILDLINE.number}</strong></a> · {t('safety.sadag')}{' '}
+      <a href={`tel:${SADAG.tel}`}><strong>{SADAG.number}</strong></a>, {t('safety.free24')}
       {sensitive && (
         <>
           <br />
-          This topic talks about things that can be hard to hear. Watch it with a grown-up you trust if you can, and stop any time.
+          {t('safety.sensitive')}
         </>
       )}
     </div>
@@ -33,6 +42,7 @@ export function SafetyNotice({ sensitive = false }: { sensitive?: boolean }) {
 
 /** One-time pop-up after sign-up. */
 export function SignOffModal({ onClose }: { onClose: () => void }) {
+  const { t } = useT();
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -46,12 +56,10 @@ export function SignOffModal({ onClose }: { onClose: () => void }) {
     <div className="modal-backdrop">
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="signoff-title">
         <span style={{ color: 'var(--green)' }}><ShieldIcon size={36} /></span>
-        <h2 id="signoff-title" className="h2" style={{ fontSize: 22 }}>Welcome to {SITE.name}</h2>
-        <p>
-          Every video, activity and reflection sheet is checked and approved by a registered psychologist, {SITE.clinicalLead.name} ({SITE.clinicalLead.council} {SITE.clinicalLead.registration}), before you see it.
-        </p>
-        <p className="small">You can read this again any time on the <Link to="/our-content" onClick={onClose}>Our content</Link> page.</p>
-        <button ref={button} type="button" className="btn btn-primary btn-block" onClick={onClose}>Okay, let's start</button>
+        <h2 id="signoff-title" className="h2" style={{ fontSize: 22 }}>{t('modal.welcome')}</h2>
+        <p>{t('modal.body', { person: psychologistName() })}</p>
+        <p className="small">{t('modal.again')} <Link to="/our-content" onClick={onClose}>{t('modal.againLink')}</Link></p>
+        <button ref={button} type="button" className="btn btn-primary btn-block" onClick={onClose}>{t('modal.start')}</button>
       </div>
     </div>
   );

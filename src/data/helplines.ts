@@ -1,5 +1,6 @@
 // South African helplines. Check every number before launch and every few
 // months after: organisations do change them.
+// The names and descriptions shown on screen come from src/i18n (line.<id>.*).
 
 export type Helpline = {
   id: string;
@@ -31,6 +32,3 @@ export const HELPLINES: Helpline[] = [
   { id: 'gbv', name: 'GBV Command Centre', what: 'Abuse and violence at home or anywhere else', number: '0800 428 428', tel: '0800428428', hours: '24 hours', free: true },
   { id: 'lifeline', name: 'Lifeline South Africa', what: 'Someone to talk to when things feel too much', number: '0861 322 322', tel: '0861322322', hours: '24 hours', free: false },
 ];
-
-export const NOT_EMERGENCY_TEXT =
-  'This app is not an emergency service and cannot answer calls or messages. If you are in danger, call 10111 or 112.';

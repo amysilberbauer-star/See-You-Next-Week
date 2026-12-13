@@ -29,10 +29,10 @@ type SubscriptionRow = {
 };
 
 function friendly(message: string): string {
-  if (/already registered|already exists/i.test(message)) return 'That username is taken. Try another one.';
-  if (/invalid login credentials/i.test(message)) return 'That username or password is not right.';
-  if (/password/i.test(message)) return 'Please choose a longer password.';
-  return 'Something went wrong. Please try again.';
+  if (/already registered|already exists/i.test(message)) return 'err.taken';
+  if (/invalid login credentials/i.test(message)) return 'err.login';
+  if (/password/i.test(message)) return 'err.passwordLong';
+  return 'err.generic';
 }
 
 export function createSupabaseBackend(url: string, anonKey: string): Backend {
@@ -83,14 +83,14 @@ export function createSupabaseBackend(url: string, anonKey: string): Backend {
         return { error: 'Sign-up needs "Confirm email" turned off in Supabase. See README.' };
       }
       const user = await load(data.user.id);
-      return user ? { user } : { error: 'Your account was made, but we could not load it. Please log in.' };
+      return user ? { user } : { error: 'err.madeButLoad' };
     },
 
     async logIn(username, password) {
       const { data, error } = await db.auth.signInWithPassword({ email: authEmail(username), password });
       if (error || !data.user) return { error: friendly(error?.message ?? '') };
       const user = await load(data.user.id);
-      return user ? { user } : { error: 'Something went wrong. Please try again.' };
+      return user ? { user } : { error: 'err.generic' };
     },
 
     async logOut() {
@@ -117,7 +117,7 @@ export function createSupabaseBackend(url: string, anonKey: string): Backend {
       });
       if (error) return { error: friendly(error.message) };
       const updated = await load(user.id);
-      return updated ? { user: updated } : { error: 'Something went wrong. Please try again.' };
+      return updated ? { user: updated } : { error: 'err.generic' };
     },
 
     async deleteAccount() {

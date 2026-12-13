@@ -42,7 +42,7 @@ export const localBackend: Backend = {
 
   async signUp({ username, password, age, guardianAware }: SignUpInput): Promise<Result> {
     const store = readStore();
-    if (store[username.toLowerCase()]) return { error: 'That username is taken. Try another one.' };
+    if (store[username.toLowerCase()]) return { error: 'err.taken' };
     const now = new Date().toISOString();
     const stored: Stored = {
       id: crypto.randomUUID(),
@@ -64,7 +64,7 @@ export const localBackend: Backend = {
   async logIn(username, password) {
     const found = readStore()[username.toLowerCase()];
     if (!found || found.passwordHash !== (await hash(found.username, password))) {
-      return { error: 'That username or password is not right.' };
+      return { error: 'err.login' };
     }
     localStorage.setItem(SESSION_KEY, found.username);
     return { user: strip(found) };
@@ -77,7 +77,7 @@ export const localBackend: Backend = {
   async saveProfile(user) {
     const store = readStore();
     const key = user.username.toLowerCase();
-    if (!store[key]) return 'Account not found.';
+    if (!store[key]) return 'err.notFound';
     store[key] = { ...store[key], ...user };
     writeStore(store);
     return null;

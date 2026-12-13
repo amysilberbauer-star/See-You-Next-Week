@@ -55,7 +55,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   const requestSubscription = useCallback(async (parentEmail: string) => {
-    if (!user) return 'Please log in first.';
+    if (!user) return 'err.loginFirst';
     const { user: updated, error } = await backend.requestSubscription(user, parentEmail);
     if (updated) setUser(updated);
     return error ?? null;

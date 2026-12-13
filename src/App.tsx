@@ -1,22 +1,26 @@
 import type { ReactNode } from 'react';
 import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { useT } from './i18n';
 import { LogIn, SignUp, Welcome } from './pages/Auth';
 import { Help, NotFound, OurContent, Privacy } from './pages/Info';
-import { CoursePage, Home, LessonPage, MyWork, ReflectPage } from './pages/Learn';
+import { Feelings } from './pages/Feelings';
+import { CoursePage, Home, LessonPage, MySessions, ReflectPage } from './pages/Learn';
 import { Settings } from './pages/Settings';
 import { Subscribe, SupportList, TopicPage } from './pages/Support';
 import { useUser } from './state/user';
 
 function RequireUser({ children }: { children: ReactNode }) {
   const { user, loading } = useUser();
-  if (loading) return <p className="small">Loading…</p>;
+  const { t } = useT();
+  if (loading) return <p className="small">{t('loading')}</p>;
   return user ? <>{children}</> : <Navigate to="/welcome" replace />;
 }
 
 function GuestOnly({ children }: { children: ReactNode }) {
   const { user, loading } = useUser();
-  if (loading) return <p className="small">Loading…</p>;
+  const { t } = useT();
+  if (loading) return <p className="small">{t('loading')}</p>;
   return user ? <Navigate to="/" replace /> : <>{children}</>;
 }
 
@@ -36,7 +40,9 @@ export function App() {
           <Route path="/course/:courseId" element={<RequireUser><CoursePage /></RequireUser>} />
           <Route path="/lesson/:lessonId" element={<RequireUser><LessonPage /></RequireUser>} />
           <Route path="/lesson/:lessonId/reflect" element={<RequireUser><ReflectPage /></RequireUser>} />
-          <Route path="/my-work" element={<RequireUser><MyWork /></RequireUser>} />
+          <Route path="/my-sessions" element={<RequireUser><MySessions /></RequireUser>} />
+          <Route path="/my-work" element={<Navigate to="/my-sessions" replace />} />
+          <Route path="/feelings" element={<RequireUser><Feelings /></RequireUser>} />
           <Route path="/support" element={<RequireUser><SupportList /></RequireUser>} />
           <Route path="/support/:topicId" element={<RequireUser><TopicPage /></RequireUser>} />
           <Route path="/subscribe" element={<RequireUser><Subscribe /></RequireUser>} />
