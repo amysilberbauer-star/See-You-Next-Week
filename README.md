@@ -1,9 +1,9 @@
-# See you next week (working name)
+# See you next week
 
 Free wellbeing videos and activities for South African children, Grade 1–7.
 Two courses are free; Focused support topics cost R25 a month, paid by a grown-up.
 
-The name lives in one place: `src/data/site.ts` (`name`) and the `<title>` in `index.html`.
+To rename it, change `name` in `src/data/site.ts` and the `<title>` in `index.html`.
 
 ## What's built
 
