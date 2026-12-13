@@ -8,7 +8,7 @@ export function LogoMark({ height = 28 }: { height?: number }) {
       <rect x="26.8" y="7" width="3.2" height="11" rx="1.6" fill="currentColor" />
       <rect x="20" y="13.5" width="10" height="3.4" rx="1.7" fill="currentColor" />
       <path d="M28.4 17v5M21.6 17v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M16 11.5s-2.8-1.7-2.8-3.6a1.5 1.5 0 0 1 2.8-1 1.5 1.5 0 0 1 2.8 1c0 1.9-2.8 3.6-2.8 3.6z" fill="#C46A45" />
+      <path d="M16 11.5s-2.8-1.7-2.8-3.6a1.5 1.5 0 0 1 2.8-1 1.5 1.5 0 0 1 2.8 1c0 1.9-2.8 3.6-2.8 3.6z" fill="#4E9A72" />
     </svg>
   );
 }
