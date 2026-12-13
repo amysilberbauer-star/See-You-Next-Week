@@ -63,7 +63,7 @@ export function Settings() {
         <div className="list">
           <div className="list-item" style={{ cursor: 'default' }}><span className="grow"><span className="title">Username</span></span><span className="small">{user.username}</span></div>
           <div className="list-item" style={{ cursor: 'default' }}><span className="grow"><span className="title">Language</span></span><span className="small">English (more coming)</span></div>
-          <Link to="/subscribe" className="list-item"><span className="grow"><span className="title">Subscription</span></span><span className="small">{user.subscription?.status === 'active' ? 'Focused support' : 'Free plan'}</span><ChevronIcon /></Link>
+          <Link to="/subscribe" className="list-item"><span className="grow"><span className="title">Subscription</span></span><span className="small">{user.subscription?.status === 'active' ? SITE.supportName : 'Free plan'}</span><ChevronIcon /></Link>
           <Link to="/privacy" className="list-item"><span className="grow"><span className="title">Privacy policy for parents</span></span><ChevronIcon /></Link>
           <Link to="/our-content" className="list-item"><span className="grow"><span className="title">Who checks our videos</span></span><ChevronIcon /></Link>
         </div>

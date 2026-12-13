@@ -21,7 +21,7 @@ export function Layout() {
             <nav className="topnav" aria-label="Main">
               <NavLink to="/" end>Home</NavLink>
               <NavLink to="/my-work">My work</NavLink>
-              <NavLink to="/support">Focused support</NavLink>
+              <NavLink to="/support">{SITE.supportName}</NavLink>
             </nav>
           )}
           <div className="topbar-actions">

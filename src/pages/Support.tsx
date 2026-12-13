@@ -15,8 +15,8 @@ export function SupportList() {
   return (
     <div className="narrow stack" style={{ gap: 20 }}>
       <div className="stack-sm">
-        <h1 className="h1">Focused support</h1>
-        <p className="lead">Short courses for bigger feelings, each with videos and activities.</p>
+        <h1 className="h1">{SITE.supportName}</h1>
+        <p className="lead">{SITE.supportLine} Each topic has its own videos and activities.</p>
       </div>
       <SafetyNotice />
       <div className="list">
@@ -53,7 +53,7 @@ export function TopicPage() {
 
   return (
     <div className="narrow stack" style={{ gap: 20 }}>
-      <Link to="/support" className="row small" style={{ gap: 4 }}><BackIcon size={18} /> Focused support</Link>
+      <Link to="/support" className="row small" style={{ gap: 4 }}><BackIcon size={18} /> {SITE.supportName}</Link>
       <div className="stack-sm">
         <span className="eyebrow">{topic.label}</span>
         <h1 className="h1">{topic.title}</h1>
@@ -97,7 +97,7 @@ export function Subscribe() {
   }
 
   const benefits = [
-    `All ${TOPICS.length} focused topics, from sadness and worry to grief and bullying`,
+    `All ${TOPICS.length} topics in ${SITE.supportName}, from sadness and worry to grief and bullying`,
     'Printable worksheets for every video',
     'A guide for you on talking about each topic',
   ];
@@ -122,7 +122,7 @@ export function Subscribe() {
       </div>
 
       {sub?.status === 'active' ? (
-        <div className="tint"><strong>Focused support is unlocked.</strong> Receipts and account messages go to {sub.parentEmail}.</div>
+        <div className="tint"><strong>{SITE.supportName} is unlocked.</strong> Receipts and account messages go to {sub.parentEmail}.</div>
       ) : sub?.status === 'pending' ? (
         <div className="tint"><strong>Thank you. Your request is saved.</strong> Online payment is not switched on yet. We will email {sub.parentEmail} when it is.</div>
       ) : (

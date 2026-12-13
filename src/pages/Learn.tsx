@@ -3,6 +3,7 @@ import { BackIcon, ChevronIcon, PlayIcon, PrintIcon } from '../components/Icons'
 import { ReviewedBadge, SignOffModal } from '../components/Notices';
 import { FREE_COURSES, findLesson, type Course } from '../data/courses';
 import { CHILDLINE } from '../data/helplines';
+import { SITE } from '../data/site';
 import { ageGroupFor } from '../lib/types';
 import { useUser } from '../state/user';
 
@@ -44,8 +45,8 @@ export function Home() {
       <div className="home-extra">
         <Link to="/support" className="green-panel">
           <span className="stack-sm" style={{ gap: 4 }}>
-            <strong style={{ fontSize: 16 }}>Focused support</strong>
-            <span className="sub">Sadness, worry, grief, bullying and more. R25 a month.</span>
+            <strong style={{ fontSize: 16 }}>{SITE.supportName}</strong>
+            <span className="sub">{SITE.supportLine} R{SITE.priceRand} a month.</span>
           </span>
           <ChevronIcon />
         </Link>

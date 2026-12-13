@@ -22,6 +22,10 @@ export const SITE = {
     registration: '[PS 0000000]',
   },
 
+  /** Name of the paid section, with the line that explains it. */
+  supportName: 'More focused support',
+  supportLine: 'More videos for big feelings like sadness, worry and grief.',
+
   priceRand: 25,
   privacyPolicyUpdated: '[DATE]',
 };
