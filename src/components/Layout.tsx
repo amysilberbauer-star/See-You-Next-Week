@@ -46,7 +46,7 @@ export function Layout() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <Link to="/our-content">All videos signed off by a registered psychologist</Link>
+          <Link to="/our-content">Every video is checked and approved by a registered psychologist</Link>
           <Link to="/privacy">Privacy policy for parents</Link>
           <Link to="/help">Helplines</Link>
           <span>{SITE.organisation}</span>

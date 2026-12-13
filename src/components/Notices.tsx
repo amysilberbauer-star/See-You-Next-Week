@@ -8,7 +8,7 @@ import { ShieldIcon } from './Icons';
 export function ReviewedBadge() {
   return (
     <Link to="/our-content" className="badge">
-      <ShieldIcon /> All videos signed off by a registered psychologist
+      <ShieldIcon /> Every video is checked and approved by a registered psychologist
     </Link>
   );
 }
@@ -48,7 +48,7 @@ export function SignOffModal({ onClose }: { onClose: () => void }) {
         <span style={{ color: 'var(--green)' }}><ShieldIcon size={36} /></span>
         <h2 id="signoff-title" className="h2" style={{ fontSize: 22 }}>Welcome to {SITE.name}</h2>
         <p>
-          All videos have been signed off by a registered psychologist: {SITE.clinicalLead.name}, {SITE.clinicalLead.title} ({SITE.clinicalLead.council} {SITE.clinicalLead.registration}).
+          Every video, activity and reflection sheet is checked and approved by a registered psychologist, {SITE.clinicalLead.name} ({SITE.clinicalLead.council} {SITE.clinicalLead.registration}), before you see it.
         </p>
         <p className="small">You can read this again any time on the <Link to="/our-content" onClick={onClose}>Our content</Link> page.</p>
         <button ref={button} type="button" className="btn btn-primary btn-block" onClick={onClose}>Okay, let's start</button>

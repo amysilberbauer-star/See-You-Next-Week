@@ -45,9 +45,9 @@ export function OurContent() {
   return (
     <div className="narrow stack" style={{ gap: 20 }}>
       <span style={{ color: 'var(--green)' }}><ShieldIcon size={36} /></span>
-      <h1 className="h1">All videos are signed off by a registered psychologist</h1>
+      <h1 className="h1">Every video is checked and approved by a registered psychologist</h1>
       <p className="lead">
-        Every video, activity and reflection sheet is checked and signed off by {c.name}, {c.title} ({c.council} registration {c.registration}), before it is published.
+        Before anything goes on {SITE.name}, {c.name}, a {c.title.toLowerCase()} ({c.council} registration {c.registration}), checks every video, activity and reflection sheet to make sure it is safe, accurate and right for your age.
       </p>
       <div className="card pad stack-sm">
         <h2 className="h2">What this app is, and isn't</h2>
