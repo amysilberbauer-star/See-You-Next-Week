@@ -91,6 +91,8 @@ export function Feelings() {
         </ul>
       </section>
 
+      <FeelingsMix log={log} />
+
       <p className="small row" style={{ gap: 6, flexWrap: 'nowrap', alignItems: 'flex-start' }}><span style={{ display: 'flex', marginTop: 2 }}><LockIcon size={14} /></span>{t('feel.private')}</p>
 
       {!confirmClear ? (
@@ -106,5 +108,56 @@ export function Feelings() {
         </div>
       )}
     </div>
+  );
+}
+
+/** Ring of this week's feelings by how often each was chosen, with a count in the middle. */
+function FeelingsMix({ log }: { log: FeelingsLog }) {
+  const { t } = useT();
+  const counts = new Map<EmotionId, number>();
+  for (const d of lastDays(7)) for (const id of log[dayKey(d)] ?? []) counts.set(id, (counts.get(id) ?? 0) + 1);
+  // Most chosen first; ties keep the order of the buttons.
+  const rows = EMOTIONS.filter((e) => counts.has(e.id))
+    .map((e) => ({ id: e.id, colour: e.colour, n: counts.get(e.id)! }))
+    .sort((a, b) => b.n - a.n);
+  const total = rows.reduce((s, r) => s + r.n, 0);
+
+  const R = 54, C = 2 * Math.PI * R, gap = rows.length > 1 ? 3 : 0;
+  let offset = 0;
+
+  return (
+    <section className="card pad stack-sm" aria-labelledby="mix-title">
+      <h2 id="mix-title" className="eyebrow">{t('feel.mix')}</h2>
+      {total === 0 ? (
+        <p className="small">{t('feel.mixEmpty')}</p>
+      ) : (
+        <>
+          <div className="mix">
+            <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label={`${t('feel.mix')}: ${rows.map((r) => `${t(`emo.${r.id}`)} ${r.n}`).join(', ')}`}>
+              <circle r={R} cx="70" cy="70" fill="none" stroke="var(--bg)" strokeWidth="22" />
+              {rows.map((r) => {
+                const len = (r.n / total) * C;
+                const arc = (
+                  <circle key={r.id} r={R} cx="70" cy="70" fill="none" stroke={r.colour} strokeWidth="22"
+                    strokeDasharray={`${Math.max(len - gap, 0.5)} ${C - len + gap}`} strokeDashoffset={-offset} transform="rotate(-90 70 70)">
+                    <title>{`${t(`emo.${r.id}`)}: ${r.n}`}</title>
+                  </circle>
+                );
+                offset += len;
+                return arc;
+              })}
+              <text x="70" y="70" textAnchor="middle" fontSize="28" fontWeight="800" fill="var(--ink)">{total}</text>
+              <text x="70" y="90" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--muted)">{t('feel.mixCount')}</text>
+            </svg>
+            <ul className="mix-list">
+              {rows.map((r) => (
+                <li key={r.id}><i style={{ background: r.colour }} aria-hidden="true" />{t(`emo.${r.id}`)}<em>{r.n}</em></li>
+              ))}
+            </ul>
+          </div>
+          <p className="small">{t('feel.mixHint')}</p>
+        </>
+      )}
+    </section>
   );
 }
